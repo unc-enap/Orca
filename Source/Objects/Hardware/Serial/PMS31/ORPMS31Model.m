@@ -1364,7 +1364,12 @@ NSString* ORPMS31Lock = @"ORPMS31Lock";
         int regValue = (bytes[4] << 8) | bytes[5];
         if(regAddr == kPMS31Reg_StartStop){
             if(regValue == 0x0001){
-                NSLog(@"PMS31(%d): Detection started\n",[self uniqueIdNumber]);
+                //NSLog(@"PMS31(%d): Detection started\n",[self uniqueIdNumber]);
+                // In repeat mode each cycle re-sends the start command; only announce
+                // the first cycle so "Detection started" prints once per run.
+                if(cycleNumber <= 1){
+                    NSLog(@"PMS31(%d): Detection started\n",[self uniqueIdNumber]);
+                }
             }
             else if(regValue == 0x0000){
                 NSLog(@"PMS31(%d): Detection stopped\n",[self uniqueIdNumber]);
