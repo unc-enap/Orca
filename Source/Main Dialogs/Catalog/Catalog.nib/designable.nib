@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24506" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="24765" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES">
     <dependencies>
         <deployment version="1070" identifier="macosx"/>
-        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24506"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="24765"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <objects>
@@ -2223,9 +2223,17 @@ Level Controller</string>
                                                                 </buttonCell>
                                                             </button>
                                                             <button toolTip="ORDefender3000ModelNew" imageHugsTitle="YES" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="P77-UU-rUN" userLabel="Defender 3000 New" customClass="ObjectFactory">
-                                                                <rect key="frame" x="900" y="6" width="110" height="119"/>
+                                                                <rect key="frame" x="900" y="-2" width="110" height="119"/>
                                                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                                                 <buttonCell key="cell" type="bevel" title="Defender 3000 New" bezelStyle="regularSquare" image="Defender3000" imagePosition="above" alignment="center" state="on" inset="2" id="a1z-7A-rpX" userLabel="Defender 3000 New">
+                                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                                                    <font key="font" metaFont="system" size="10"/>
+                                                                </buttonCell>
+                                                            </button>
+                                                            <button toolTip="ORPMS31Model" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="G8d-VQ-Jc3" customClass="ObjectFactory">
+                                                                <rect key="frame" x="929" y="111" width="81" height="115"/>
+                                                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                                                                <buttonCell key="cell" type="bevel" title="PMS 31" bezelStyle="regularSquare" image="PMS_31" imagePosition="above" alignment="center" state="on" inset="2" id="abS-34-9oq">
                                                                     <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                                                                     <font key="font" metaFont="system" size="10"/>
                                                                 </buttonCell>
@@ -3640,6 +3648,7 @@ Relay</string>
         <image name="EHSF040n" width="30" height="175"/>
         <image name="InFlux" width="50" height="46"/>
         <image name="LNGSSlowControls" width="75" height="55"/>
+        <image name="PMS_31" width="70" height="100"/>
         <image name="RemoteRunControl" width="80" height="74"/>
         <image name="SHT35" width="80" height="62"/>
         <image name="SensorPush" width="100" height="78"/>

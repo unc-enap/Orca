@@ -19,6 +19,9 @@
 //-------------------------------------------------------------
 
 #import "ORKatrinHgfAmcModel.h"
+#import "ORAlarm.h"
+#import "OrcaObject.h"
+#import "StatusLog.h"
 #import "ORIpeV4SLTModel.h"
 #import "ORKatrinV4SLTModel.h"
 #import "ORIpeCrateModel.h"
@@ -1573,7 +1576,7 @@ static const uint32_t SLTCommandReg      = 0xa80008 >> 2;
     settings =  ((histClrMode & 0x1)<<29) |
                 ((histMode    & 0x1)<<28) |
                 ((histEBin    & 0xF)<<20) |
-                histEMin & 0xFFFFF;
+                (histEMin & 0xFFFFF);
 
     if ([self readReg:kFLTV4HistgrSettingsReg] != settings) needUpdate = true;
     
@@ -1803,12 +1806,12 @@ static const uint32_t SLTCommandReg      = 0xa80008 >> 2;
 
 - (void) readHitRates
 {
-    uint32_t sltSec;
+    uint32_t sltSec = 0;
     uint32_t sltSubSec;
-    uint32_t sltSubSec2;
-    
+    uint32_t sltSubSec2 = 0;
+
     uint32_t runStatus;
-    uint32_t sltRunEndSec;
+    uint32_t sltRunEndSec = 0;
     
     
     [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(readHitRates) object:nil];
@@ -2778,14 +2781,14 @@ static const uint32_t SLTCommandReg      = 0xa80008 >> 2;
 - (void) printVersions
 {
 	uint32_t data;
-    uint32_t slot;
+    //uint32_t slot;
     uint32_t version;
     uint32_t revision;
     uint32_t project;
     
 	data = [self readVersion];
     
-    slot = data & 0x0f;
+    //slot = data & 0x0f;
     version = (data > 16) & 0xff;
     revision = (data > 8) & 0xff;
     project = (data > 24) & 0xff;

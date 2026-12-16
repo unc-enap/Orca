@@ -19,6 +19,7 @@
 #pragma mark ***Imported Files
 #import "ORAdcProcessing.h"
 #import "ORSerialPortWithQueueModel.h"
+#import "ORInFluxDBModel.h"
 
 @class ORTimeRate;
 @class ORAlarm;
@@ -26,6 +27,7 @@
 #define kBt610CmdTimeout           2
 #define kBt610DelayTime            0.1
 #define kBt610ProbeTime            13
+//#define kBt610PollTime             5
 
 @interface ORBt610Model : ORSerialPortWithQueueModel <ORAdcProcessing>
 {
@@ -34,11 +36,12 @@
         NSMutableString* buffer;
 		ORTimeRate*		timeRates[8];
 		int				count[6];
+		NSString*		channelSize[6];
 		float			maxCounts[8];
 		float			countAlarmLimit[8];
 		int				numSamples;
 		int				cycleDuration;
-
+        int             pollTime;
         BOOL            running;
         BOOL            holding;
         NSString*       opTimer;
@@ -47,6 +50,8 @@
 		BOOL			wasRunning;
 		int				actualDuration;
         NSString*       measurementDate;
+        NSString*       serialNumber;
+        NSString*       softwareVersion;
 
 		float			temperature;
 		float			humidity;
@@ -57,6 +62,7 @@
 		BOOL			probing;
 		int				holdTime;
 		BOOL			isLog;
+		BOOL			verbose;
 		BOOL			dumpInProgress;
 		int				dumpCount;
 		ORAlarm*		sensorErrorAlarm;
@@ -67,6 +73,9 @@
 		BOOL			sentStartOnce;
 		BOOL			sentStopOnce;
         int             missedCycleCount;
+        BOOL            readingLastRecord;
+        BOOL            wasCounting;
+        ORInFluxDBModel* InFluxDB;
 }
 
 
@@ -83,8 +92,12 @@
 - (void) setDumpInProgress:(BOOL)aDumpInProgress;
 - (BOOL) isLog;
 - (void) setIsLog:(BOOL)aIsLog;
+- (BOOL) verbose;
+- (void) setVerbose:(BOOL)aVerbose;
 - (int) holdTime;
+- (int) pollTime;
 - (void) setHoldTime:(int)aHoldTime;
+- (void) setPollTime:(int)aPollTime;
 - (void) setOpTimer:(NSString*)aValue;
 - (NSString*) opTimer;
 - (int) tempUnits;
@@ -103,6 +116,10 @@
 - (void) setActualDuration:(int)aActualDuration;
 - (NSString*) measurementDate;
 - (void) setMeasurementDate:(NSString*)aMeasurementDate;
+- (NSString*) serialNumber;
+- (void) setSerialNumber:(NSString*)aSerialNumber;
+- (NSString*) softwareVersion;
+- (void) setSoftwareVersion:(NSString*)aSoftwareVersion;
 - (ORTimeRate*)timeRate:(int)index;
 - (int) cycleNumber;
 - (void) setCycleNumber:(int)aCycleNumber;
@@ -118,6 +135,8 @@
 - (void) setNumSamples:(int)aValue;
 - (void) setCount:(int)index value:(int)aValue;
 - (int) count:(int)index;
+- (NSString*) channelSize:(int)index;
+- (void) setChannelSize:(int)index value:(NSString*)aValue;
 - (NSString*) countingModeString;
 - (float) countAlarmLimit:(int)index;
 - (void) setIndex:(int)index countAlarmLimit:(float)aCountAlarmLimit;
@@ -130,6 +149,8 @@
 - (void) startCycle:(BOOL)force;
 - (void) startCycle;
 - (void) stopCycle;
+- (void) pollDevice;
+- (void) readSettingsFromDevice;
 
 #pragma mark ***Commands
 - (void) sendAllData;
@@ -141,13 +162,24 @@
 - (void) getSampleTime;
 - (void) getLocation;
 - (void) getHoldTime;
-- (void) getUnits;	
+- (void) getUnits;
+- (void) getSerialNumber;
+- (void) getSoftwareVersion;
+- (void) getLastRecord;
+- (void) getChannelSizes;
+- (void) sendChannelSizes;
 - (void) sendCountingTime:(int)aValue;
 - (void) sendNumSamples:(int)aValue;
 - (void) sendID:(int)aValue;
 - (void) sendHoldTime:(int)aValue;
 - (void) sendTempUnit:(int)aTempUnit countUnits:(int)aCountUnit;
+- (void) sendCountUnits:(int)aCountUnit;
+- (void) sendTempUnits:(int)aTempUnit;
+- (void) writeSettingsToDevice;
 - (void) probe;
+- (void) probeModel;
+- (void) printModelSummary;
+- (void) sendToInfluxDB;
 
 #pragma mark •••Adc Processing Protocol
 - (void)processIsStarting;
@@ -171,6 +203,7 @@
 extern NSString* ORBt610ModelDumpCountChanged;
 extern NSString* ORBt610ModelDumpInProgressChanged;
 extern NSString* ORBt610ModelIsLogChanged;
+extern NSString* ORBt610ModelVerboseChanged;
 extern NSString* ORBt610ModelHoldTimeChanged;
 extern NSString* ORBt610ModelTempUnitsChanged;
 extern NSString* ORBt610ModelCountUnitsChanged;
@@ -191,6 +224,9 @@ extern NSString* ORBt610ModelPollTimeChanged;
 extern NSString* ORBt610ModelMissedCountChanged;
 extern NSString* ORBt610ModelOpTimerChanged;
 extern NSString* ORBt610ModelMeasurementDateChanged;
+extern NSString* ORBt610ModelSerialNumberChanged;
+extern NSString* ORBt610ModelSoftwareVersionChanged;
+extern NSString* ORBt610ModelChannelSizesChanged;
 
 extern NSString* ORBt610Lock;
 
